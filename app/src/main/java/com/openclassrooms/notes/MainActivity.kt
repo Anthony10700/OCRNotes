@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.openclassrooms.notes.model.Note
 import com.openclassrooms.notes.repository.NotesRepository
 import com.openclassrooms.notes.ui.theme.NotesTheme
 
@@ -89,7 +90,7 @@ private fun Notes(
 }
 
 @Composable
-private fun NoteItem(note: Pair<String, String>) {
+private fun NoteItem(note: Note) {
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
@@ -98,12 +99,12 @@ private fun NoteItem(note: Pair<String, String>) {
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
             Text(
-                text = note.first,
+                text = note.title,
                 style = MaterialTheme.typography.headlineLarge
             )
             Text(
                 modifier = Modifier.padding(top = 8.dp),
-                text = note.second,
+                text = note.content,
                 style = MaterialTheme.typography.bodyMedium
             )
         }
@@ -113,7 +114,7 @@ private fun NoteItem(note: Pair<String, String>) {
 @Composable
 private fun NoteItemPreview() {
     NotesTheme(dynamicColor = false) {
-        NoteItem(note = Pair("Title", "Super loooooong description with a lot of words!"))
+        NoteItem(note = Note("Title", "Super loooooong description with a lot of words!"))
     }
 }
 
