@@ -28,16 +28,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.openclassrooms.notes.model.Note
-import com.openclassrooms.notes.repository.NotesRepository
 import com.openclassrooms.notes.ui.theme.NotesTheme
+import com.openclassrooms.notes.viewmodel.NotesViewModel
 
 /**
  * The main activity for the app.
  */
 class MainActivity : ComponentActivity() {
-
-    private val notesRepository = NotesRepository()
 
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,10 +54,7 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                 ) {
-                    Notes(
-                        modifier = Modifier.padding(it),
-                        notesRepository = notesRepository
-                    )
+                    Notes(modifier = Modifier.padding(it))
                 }
             }
         }
@@ -69,9 +65,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun Notes(
     modifier: Modifier = Modifier,
-    notesRepository: NotesRepository
+    viewModel: NotesViewModel = viewModel()
 ) {
-    val notes by notesRepository.notes.collectAsStateWithLifecycle(emptyList())
+    val notes by viewModel.notes.collectAsStateWithLifecycle()
 
     LazyVerticalStaggeredGrid(
         modifier = modifier.fillMaxSize(),
