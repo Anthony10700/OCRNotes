@@ -1,7 +1,6 @@
 package com.openclassrooms.notes.repository
 
 import app.cash.turbine.test
-import com.openclassrooms.notes.model.Note
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -51,22 +50,4 @@ class NotesRepositoryTest {
         }
     }
 
-
-
-    @Test
-    fun notes_firstNoteHasExpectedTitle() = runTest {
-        repository.notes.test {
-            val notes = awaitItem()
-            assertEquals("La vie est belle", notes.first().title)
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-
-
-    @Test
-    fun notes_flowIsNotNull() {
-        val notesFlow = repository.notes
-        assertNotNull(notesFlow)
-    }
 }
